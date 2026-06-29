@@ -13,7 +13,8 @@
     "test": "turbo test",
     "backend:seed": "turbo seed --filter=@dtc/backend",
     "backend:dev": "turbo dev --filter=@dtc/backend",
-    "storefront:dev": "turbo dev --filter=@dtc/storefront"
+    "storefront:dev": "turbo dev --filter=@dtc/storefront",
+    "simulate:behavior": "tsx scripts/behavior/simulate-users.ts"
   },
   "pnpm": {
     "overrides": {
@@ -23,9 +24,12 @@
   },
   "devDependencies": {
     "@medusajs/eslint-plugin": "2.16.0",
+    "@types/node": "^26.0.1",
     "eslint": "^9.39.4",
     "jiti": "^2.7.0",
+    "playwright": "^1.61.1",
     "prettier": "^3.2.5",
+    "tsx": "^4.22.4",
     "turbo": "^2.0.14"
   }
 }

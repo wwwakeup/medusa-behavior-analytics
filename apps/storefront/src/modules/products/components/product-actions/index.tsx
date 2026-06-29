@@ -4,6 +4,7 @@ import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
+import { trackEvent } from "@lib/analytics/mixpanel"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
@@ -130,6 +131,15 @@ export default function ProductActions({
       variantId: selectedVariant.id,
       quantity: 1,
       countryCode,
+    })
+
+    trackEvent("add_to_cart", {
+    product_id: product.id,
+    product_title: product.title,
+    product_handle: product.handle,
+    variant_id: selectedVariant.id,
+    variant_title: selectedVariant.title,
+    quantity: 1,
     })
 
     setIsAdding(false)

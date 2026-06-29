@@ -1,3 +1,4 @@
+import ProductViewTracker from "@modules/products/components/product-view-tracker"
 import React, { Suspense } from "react"
 
 import ImageGallery from "@modules/products/components/image-gallery"
@@ -31,6 +32,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
 
   return (
     <>
+
+    <ProductViewTracker product={product} />
+
       <div
         className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
         data-testid="product-container"

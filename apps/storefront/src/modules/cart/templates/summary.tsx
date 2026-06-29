@@ -1,5 +1,6 @@
 "use client"
 
+import { trackEvent } from "@lib/analytics/mixpanel"
 import { Button, Heading } from "@modules/common/components/ui"
 
 import CartTotals from "@modules/common/components/cart-totals"
@@ -36,7 +37,19 @@ const Summary = ({ cart }: SummaryProps) => {
       <LocalizedClientLink
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
-      >
+        onClick={() => {
+    trackEvent("begin_checkout", {
+      cart_id: cart.id,
+      value: cart.total,
+      subtotal: cart.subtotal,
+      tax_total: cart.tax_total,
+      shipping_total: cart.shipping_total,
+      currency: cart.currency_code,
+      item_count: cart.items?.length || 0,
+      step,
+    })
+  }}
+>
         <Button className="w-full h-10">Go to checkout</Button>
       </LocalizedClientLink>
     </div>
